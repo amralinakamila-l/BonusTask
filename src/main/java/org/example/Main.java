@@ -20,11 +20,9 @@ public class Main {
         System.out.println("\nMST edges:");
         mst.forEach(System.out::println);
 
-        // Remove one edge
         Edge removed = mst.get(1);
         System.out.println("\nRemoved edge: " + removed);
 
-        // Find replacement
         Edge replacement = MSTEdgeReplacement.findReplacementEdge(graph, mst, removed);
 
         System.out.println("\nReplacement edge: " + replacement);

@@ -8,17 +8,14 @@ import java.util.*;
 public class MSTEdgeReplacement {
 
     public static Edge findReplacementEdge(Graph graph, List<Edge> mstEdges, Edge edgeToRemove) {
-        // 1. Убираем выбранное ребро
         Set<Edge> mstSet = new HashSet<>(mstEdges);
         mstSet.remove(edgeToRemove);
 
-        // 2. Находим компоненты после удаления
         Map<Integer, Integer> comp = findComponents(graph.vertices, mstSet);
 
         int compA = comp.get(edgeToRemove.src);
         int compB = comp.get(edgeToRemove.dest);
 
-        // 3. Ищем минимальное ребро, соединяющее две компоненты
         Edge replacement = null;
         int minWeight = Integer.MAX_VALUE;
 
@@ -66,7 +63,6 @@ public class MSTEdgeReplacement {
     }
 
     public static void printComponents(Map<Integer, Integer> components) {
-        // Группируем вершины по компонентам
         Map<Integer, List<String>> grouped = new HashMap<>();
         for (var entry : components.entrySet()) {
             int vertex = entry.getKey();
