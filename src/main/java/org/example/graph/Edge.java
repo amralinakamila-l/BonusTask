@@ -14,9 +14,14 @@ public class Edge implements Comparable<Edge> {
         return Integer.compare(this.weight, other.weight);
     }
 
+
+    public String vertexName(int v) {
+        return String.valueOf((char) ('A' + v));
+    }
+
     @Override
     public String toString() {
-        return String.format("(%d - %d, w=%d)", src, dest, weight);
+        return "(" + vertexName(src) + " - " + vertexName(dest) + ", w=" + weight + ")";
     }
 }
 

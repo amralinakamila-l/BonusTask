@@ -17,30 +17,33 @@ public class Main {
         graph.addEdge(4, 5, 6);
 
         List<Edge> mst = KruskalMST.buildMST(graph);
-        System.out.println("MST edges:");
+        System.out.println("\nMST edges:");
         mst.forEach(System.out::println);
 
         // Remove one edge
         Edge removed = mst.get(1);
-        System.out.println("Removed edge: " + removed);
+        System.out.println("\nRemoved edge: " + removed);
 
         // Find replacement
         Edge replacement = MSTEdgeReplacement.findReplacementEdge(graph, mst, removed);
 
-        System.out.println(" Replacement edge: " + replacement);
+        System.out.println("\nReplacement edge: " + replacement);
         if (replacement != null) {
             mst.remove(removed);
             mst.add(replacement);
         }
 
-        System.out.println(" New MST:");
+        System.out.println("\nNew MST:");
         mst.forEach(System.out::println);
 
-        System.out.println("Components after removing the edge:");
+        System.out.println("\nComponents after removing the edge:");
         var components = MSTEdgeReplacement.debugComponents(graph, mst, removed);
         for (int id : components.keySet()) {
             System.out.printf("Vertex %d -> Component %d%n", id, components.get(id));
         }
+
+        MSTEdgeReplacement.printComponents(components);
+
 
     }
 }

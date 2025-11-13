@@ -64,4 +64,23 @@ public class MSTEdgeReplacement {
                 dfs(e.src, id, edges, comp);
         }
     }
+
+    public static void printComponents(Map<Integer, Integer> components) {
+        // Группируем вершины по компонентам
+        Map<Integer, List<String>> grouped = new HashMap<>();
+        for (var entry : components.entrySet()) {
+            int vertex = entry.getKey();
+            int comp = entry.getValue();
+            grouped.computeIfAbsent(comp, k -> new ArrayList<>())
+                    .add(String.valueOf((char) ('A' + vertex)));
+        }
+
+        System.out.println(" Components after removing the edge:");
+        for (var entry : grouped.entrySet()) {
+            int compId = entry.getKey();
+            List<String> verts = entry.getValue();
+            System.out.println("Component " + compId + ": " + String.join(", ", verts));
+        }
+    }
+
 }
